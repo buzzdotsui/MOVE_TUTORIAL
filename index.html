@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Move Language</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div id="app" class="bg-white rounded-xl shadow-lg w-full max-w-4xl p-8 transform transition-all duration-300">
+        <h1 class="text-3xl font-bold text-center text-indigo-600 mb-6">Learn Move Language Basics</h1>
+        <div class="flex justify-center mb-6">
+            <img id="topic-image" src="" alt="Move Language Concept" class="rounded-xl shadow-md max-h-64 object-cover">
+        </div>
+        <div id="content" class="space-y-6">
+            <!-- Content will be rendered here by JavaScript -->
+        </div>
+
+        <div class="mt-8 flex justify-between items-center">
+            <button id="prev-btn" class="bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-lg hover:bg-gray-300 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-50">
+                &lt; Previous
+            </button>
+            <span id="page-indicator" class="text-gray-500 font-medium"></span>
+            <button id="next-btn" class="bg-indigo-600 text-white font-medium py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50">
+                Next &gt;
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const lessons = [
+                {
+                    title: "1. What is Move?",
+                    description:
+                        '<p class="text-gray-700 text-lg leading-relaxed">' +
+                        '    Move is a programming language designed to write **secure smart contracts** on blockchains like Sui and Aptos. Its main goal is to protect digital assets. Unlike traditional programming, Move treats assets (like tokens or NFTs) as first-class citizens, meaning they can\'t be duplicated or lost accidentally.' +
+                        '</p>' +
+                        '<p class="text-gray-700 text-lg leading-relaxed">' +
+                        '    The core principle is **"Move resources cannot be copied or discarded."** This simple rule prevents common bugs and exploits seen in other languages.' +
+                        '</p>' +
+                        '<h3 class="text-xl font-semibold text-indigo-500 mt-4">Analogy:</h3>' +
+                        '<p class="text-gray-600 text-lg leading-relaxed">' +
+                        '    Think of a physical object. If you have a car, you can\'t just copy it. If you want to transfer ownership, you must literally "move" it from your possession to another\'s. Move enforces this same concept for digital assets.' +
+                        '</p>',
+                    image: 'https://placehold.co/600x400/805ad5/ffffff?text=Move+Language+Concept'
+                },
+                {
+                    title: "2. The `struct` (Data Structures)",
+                    description:
+                        '<p class="text-gray-700 text-lg leading-relaxed">' +
+                        '    A <code>struct</code> is the most basic way to define a custom data type in Move. It\'s like a blueprint for an object. You can use it to group related data together.' +
+                        '</p>' +
+                        '<p class="text-gray-700 text-lg leading-relaxed mt-4">' +
+                        '    This code defines a <code>Car</code> struct with three fields: `make`, `model`, and `year`. These fields represent the properties of a car. You can\'t just create an object from this yet; you need to add "abilities."' +
+                        '</p>',
+                    code:
+                        'public struct Car {\n' +
+                        '    make: String,\n' +
+                        '    model: String,\n' +
+                        '    year: u64,\n' +
+                        '}',
+                    image: 'https://placehold.co/600x400/4c51bf/ffffff?text=Struct+Definition'
+                },
+                {
+                    title: "3. Abilities (The Rules of a `struct`)",
+                    description:
+                        '<p class="text-gray-700 text-lg leading-relaxed">' +
+                        '    Abilities are special keywords that define what you can do with a <code>struct</code>. They are crucial for enforcing asset safety.' +
+                        '</p>' +
+                        '<ul class="list-disc list-inside space-y-2 mt-4 text-gray-700 text-lg leading-relaxed">' +
+                        '    <li><code>copy</code>: The value can be copied.</li>' +
+                        '    <li><code>drop</code>: The value can be discarded (destroyed).</li>' +
+                        '    <li><code>store</code>: The value can be stored inside another `struct` on-chain.</li>' +
+                        '    <li><code>key</code>: The value has a unique ID and can be stored independently on-chain.</li>' +
+                        '</ul>' +
+                        '<p class="text-gray-700 text-lg leading-relaxed mt-4">' +
+                        '    The <code>Coin</code> struct has `key` and `store` abilities, making it a "resource" that can be a unique asset on the blockchain. You can\'t `copy` or `drop` a `Coin`, preventing double-spending and accidental deletion.' +
+                        '</p>',
+                    code:
+                        'public struct Coin has key, store {\n' +
+                        '    id: UID,\n' +
+                        '    value: u64,\n' +
+                        '}',
+                    image: 'https://placehold.co/600x400/38a169/ffffff?text=Abilities+in+Move'
+                },
+                {
+                    title: "4. Functions and Mutability",
+                    description:
+                        '<p class="text-gray-700 text-lg leading-relaxed">' +
+                        '    Functions are blocks of code that perform a specific task. They often take a reference to a `struct` as an argument.' +
+                        '</p>' +
+                        '<p class="text-gray-700 text-lg leading-relaxed mt-4">' +
+                        '    In this example, the `list` parameter is a **mutable reference**, denoted by `&mut`. This means the function can modify the `TodoList` it\'s given. If it were an **immutable reference** (`&`), the function could only read from the list, not change it.' +
+                        '</p>',
+                    code:
+                        'public fun add_item(list: &mut TodoList, item: String) {\n' +
+                        '    list.items.push_back(item);\n' +
+                        '}',
+                    image: 'https://placehold.co/600x400/ed8936/ffffff?text=Functions+and+References'
+                },
+                {
+                    title: "5. Objects on the Blockchain",
+                    description:
+                        '<p class="text-gray-700 text-lg leading-relaxed">' +
+                        '    When a `struct` has the `key` ability, it can become a standalone **object** on the blockchain. Each object has a unique ID, and its ownership is tracked by the network.' +
+                        '</p>' +
+                        '<p class="text-gray-700 text-lg leading-relaxed mt-4">' +
+                        '    The `TodoList` from your earlier example is an object. When you call the `new` function, it creates a new object on the Sui blockchain with a unique `id`. This object can then be passed between functions and even transferred between different users, with the blockchain ensuring its safety and integrity.' +
+                        '</p>' +
+                        '<p class="text-gray-700 text-lg leading-relaxed mt-4">' +
+                        '    The concept of objects as first-class citizens is what makes Move a powerful tool for building decentralized applications.' +
+                        '</p>',
+                    image: 'https://placehold.co/600x400/667eea/ffffff?text=Blockchain+Objects'
+                }
+            ];
+
+            let currentPage = 0;
+            const app = document.getElementById('app');
+            const contentDiv = document.getElementById('content');
+            const topicImage = document.getElementById('topic-image');
+            const pageIndicator = document.getElementById('page-indicator');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+
+            function renderPage(pageIndex) {
+                const lesson = lessons[pageIndex];
+                
+                // Update header
+                const titleElement = app.querySelector('h1');
+                if (titleElement) {
+                    titleElement.textContent = lesson.title;
+                }
+                
+                // Clear existing content
+                contentDiv.innerHTML = '';
+
+                // Render description
+                contentDiv.innerHTML = lesson.description;
+
+                // Render code block if it exists
+                if (lesson.code) {
+                    const pre = document.createElement('pre');
+                    pre.className = 'bg-gray-100 p-4 rounded-lg text-sm text-gray-800 overflow-x-auto mt-4';
+                    const code = document.createElement('code');
+                    code.className = 'language-move';
+                    code.textContent = lesson.code.trim(); // Use textContent to prevent parsing issues
+                    pre.appendChild(code);
+                    contentDiv.appendChild(pre);
+                }
+                
+                // Update image
+                topicImage.src = lesson.image;
+
+                // Update page indicator
+                pageIndicator.textContent = `${pageIndex + 1} / ${lessons.length}`;
+
+                // Update button states
+                prevBtn.disabled = pageIndex === 0;
+                prevBtn.classList.toggle('opacity-50', prevBtn.disabled);
+                prevBtn.classList.toggle('cursor-not-allowed', prevBtn.disabled);
+
+                nextBtn.disabled = pageIndex === lessons.length - 1;
+                nextBtn.classList.toggle('opacity-50', nextBtn.disabled);
+                nextBtn.classList.toggle('cursor-not-allowed', nextBtn.disabled);
+            }
+
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 0) {
+                    currentPage--;
+                    renderPage(currentPage);
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentPage < lessons.length - 1) {
+                    currentPage++;
+                    renderPage(currentPage);
+                }
+            });
+
+            // Initial render
+            renderPage(currentPage);
+        });
+    </script>
+</body>
+</html>
