@@ -4,396 +4,404 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Learn Move Language - buzzdotsui</title>
+    <title>BUZZ | Learn Move Language</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Montserrat:wght@400;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Inter:wght@300;400;600&display=swap"
         rel="stylesheet">
     <style>
         :root {
             --primary-color: #4f46e5;
-            /* Indigo 600 */
             --secondary-color: #6366f1;
-            /* Indigo 500 */
             --text-color-dark: #1f2937;
-            /* Gray 900 */
             --text-color-light: #374151;
+            --bg-page: #f9fafb;
+            --bg-card: #ffffff;
+            --bg-code: #f3f4f6;
+            --border-color: #e5e7eb;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --shadow-light: rgba(0, 0, 0, 0.05);
+        }
+
+        /* Dark Theme */
+        body.theme-dark {
+            --primary-color: #818cf8;
+            /* Indigo 400 */
+            --secondary-color: #93c5fd;
+            /* Light Blue 300 */
+            --text-color-dark: #f3f4f6;
+            /* Gray 100 */
+            --text-color-light: #d1d5db;
+            /* Gray 300 */
+            --bg-page: #111827;
+            /* Gray 900 */
+            --bg-card: #1f2937;
+            /* Gray 800 */
+            --bg-code: #374151;
             /* Gray 700 */
-            --bg-light: #f9fafb;
-            /* Gray 50 */
-            --bg-dark: #e5e7eb;
-            /* Gray 200 */
+            --border-color: #4b5563;
+            /* Gray 600 */
+            --shadow-color: rgba(255, 255, 255, 0.08);
+            --shadow-light: rgba(255, 255, 255, 0.04);
+        }
+
+        /* Sepia Theme */
+        body.theme-sepia {
+            --primary-color: #78350f;
+            /* Amber 900 */
+            --secondary-color: #b45309;
+            /* Amber 800 */
+            --text-color-dark: #3e2723;
+            /* Brown 900 */
+            --text-color-light: #5d4037;
+            /* Brown 800 */
+            --bg-page: #f5f5dc;
+            /* Beige */
+            --bg-card: #fdf6e3;
+            /* Cream */
+            --bg-code: #e0d8c0;
+            --border-color: #d2b48c;
+            /* Tan */
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --shadow-light: rgba(0, 0, 0, 0.05);
         }
 
         body {
             font-family: 'Inter', sans-serif;
-            background-color: var(--bg-light);
+            background-color: var(--bg-page);
             color: var(--text-color-dark);
-            line-height: 1.6;
+            transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+            line-height: 1.8;
+            letter-spacing: 0.025em;
         }
 
         h1,
         h2,
         h3,
-        h4,
-        h5,
-        h6 {
+        h4 {
             font-family: 'Montserrat', sans-serif;
             color: var(--primary-color);
+            font-weight: 800;
         }
 
-        .btn-primary {
-            background-color: var(--primary-color);
-            color: white;
-            transition: background-color 0.3s ease-in-out, transform 0.1s ease-in-out;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--secondary-color);
-            transform: translateY(-1px);
-        }
-
-        .btn-primary:focus {
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.5);
-            /* indigo-600 with opacity */
-        }
-
-        .btn-secondary {
-            background-color: var(--bg-dark);
-            color: var(--text-color-light);
-            transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
-        }
-
-        .btn-secondary:hover {
-            background-color: #d1d5db;
-            /* Gray 300 */
-            color: var(--text-color-dark);
-        }
-
-        .btn-secondary:focus {
-            box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.5);
-            /* gray-400 with opacity */
+        .container {
+            max-width: 960px;
+            margin: auto;
         }
 
         .card {
-            background-color: white;
-            border-radius: 1rem;
-            /* rounded-xl */
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            /* shadow-lg */
-            transition: transform 0.3s ease-in-out;
+            background-color: var(--bg-card);
+            border-radius: 1.5rem;
+            /* rounded-3xl */
+            box-shadow: 0 10px 15px -3px var(--shadow-color), 0 4px 6px -2px var(--shadow-light);
+            transition: background-color 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
+        .content-section {
+            padding: 2.5rem;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         pre {
-            background-color: #f3f4f6;
-            /* bg-gray-100 */
-            border-radius: 0.5rem;
-            /* rounded-lg */
-            padding: 1rem;
+            background-color: var(--bg-code);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            font-size: 0.9rem;
             overflow-x: auto;
-            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
-        }
-
-        code {
-            font-size: 0.9em;
-            color: #3b82f6;
-            /* blue-500 */
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            transition: background-color 0.5s ease-in-out, border-color 0.5s ease-in-out;
         }
 
         pre code {
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
             color: var(--text-color-dark);
         }
 
-        .buzzdotsui-animation {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 800;
-            font-size: 1.25rem;
-            /* text-xl */
-            color: var(--primary-color);
-            opacity: 0;
-            animation: fadeInOut 5s infinite;
-            position: absolute;
-            /* Allows for precise positioning */
-            bottom: 20px;
-            right: 20px;
-            z-index: 10;
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+            font-weight: 600;
         }
 
-        @keyframes fadeInOut {
-            0% {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-
-            10% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-            90% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-            100% {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
         }
 
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .buzzdotsui-animation {
-                font-size: 1rem;
-                bottom: 10px;
-                right: 10px;
-            }
+        /* Custom Scrollbar for a more polished look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-code);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
         }
     </style>
 </head>
 
-<body class="flex flex-col items-center justify-center min-h-screen p-4 bg-gradient-to-br from-indigo-50 to-purple-50">
+<body class="flex flex-col min-h-screen">
 
-    <div id="app" class="card w-full max-w-4xl p-8 transform transition-all duration-500 relative">
-        <h1 class="text-4xl font-extrabold text-center mb-6 leading-tight">Learn Move Language Basics</h1>
-
-        <div class="flex justify-center mb-6">
-            <img id="topic-image" src="" alt="Move Language Concept"
-                class="rounded-xl shadow-md max-h-72 w-full object-cover border-2 border-indigo-200">
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm transition-colors duration-500">
+        <div class="container flex justify-between items-center py-4 px-6 md:px-8">
+            <div class="text-3xl font-extrabold text-indigo-600">BUZZ</div>
+            <nav class="flex space-x-4 md:space-x-6">
+                <button id="nav-home" class="nav-btn bg-indigo-50 text-indigo-700">Home</button>
+                <button id="nav-lessons" class="nav-btn bg-indigo-50 text-indigo-700">Lessons</button>
+                <button id="nav-settings" class="nav-btn bg-indigo-50 text-indigo-700">Settings</button>
+            </nav>
         </div>
+    </header>
 
-        <div id="content" class="space-y-6 text-lg text-gray-700">
+    <!-- Main Content Area -->
+    <main id="app-container" class="flex-grow flex items-center justify-center p-4">
+        <!-- Content will be rendered here by JavaScript -->
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="mt-12 w-full text-center text-gray-600 text-sm p-6 bg-white/80 backdrop-blur-md transition-colors duration-500">
+        <div class="container space-y-2">
+            <p class="font-bold text-gray-800">Developed by BUZZ</p>
+            <p class="leading-loose">We'd love your feedback! Let us know what you think:</p>
+            <div class="flex flex-wrap justify-center items-center space-x-4 md:space-x-6 text-base mb-2">
+                <a href="mailto:owolabitestimony7724@gmail.com"
+                    class="text-indigo-600 hover:text-indigo-800 font-medium transition-colors duration-200">Email
+                    Feedback</a>
+                <a href="https://twitter.com/_buzzdotsui" target="_blank" rel="noopener noreferrer"
+                    class="text-indigo-600 hover:text-indigo-800 font-medium transition-colors duration-200">@_buzzdotsui
+                    (X)</a>
+                <a href="https://github.com/buzzdotsui" target="_blank" rel="noopener noreferrer"
+                    class="text-indigo-600 hover:text-indigo-800 font-medium transition-colors duration-200">buzzdotsui
+                    (GitHub)</a>
+            </div>
+            <p class="text-xs text-gray-400 mt-1">Made with ❤️ in Nigeria.</p>
         </div>
-
-        <div class="mt-10 flex justify-between items-center">
-            <button id="prev-btn"
-                class="btn-secondary font-semibold py-3 px-6 rounded-full flex items-center space-x-2 focus:outline-none focus:ring-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd"
-                        d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
-                        clip-rule="evenodd" />
-                </svg>
-                <span>Previous</span>
-            </button>
-            <span id="page-indicator" class="text-indigo-600 font-bold text-xl"></span>
-            <button id="next-btn"
-                class="btn-primary font-semibold py-3 px-6 rounded-full flex items-center space-x-2 focus:outline-none focus:ring-4">
-                <span>Next</span>
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd"
-                        d="M7.293 14.707a1 1 0 010-1.414L10.586 10l-3.293-3.293a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                        clip-rule="evenodd" />
-                </svg>
-            </button>
-        </div>
-
-        <div id="buzzdotsui-animation" class="buzzdotsui-animation">buzzdotsui</div>
-    </div>
-
-    <footer class="mt-12 w-full max-w-4xl text-center text-gray-600 text-sm p-4">
-        <p class="mb-2">We'd love your feedback! Let us know what you think:</p>
-        <div class="flex flex-wrap justify-center items-center space-x-4 md:space-x-6 text-base mb-4">
-            <a href="mailto:owolabitestimony7724@gmail.com"
-                class="text-indigo-600 hover:text-indigo-800 font-medium transition-colors duration-200 flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
-                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-                </svg>
-                Email Feedback
-            </a>
-            <a href="https://twitter.com/_buzzdotsui" target="_blank" rel="noopener noreferrer"
-                class="text-indigo-600 hover:text-indigo-800 font-medium transition-colors duration-200 flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path
-                        d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c11 3 21-1 21-17a.26.26 0 0 0-.01-.24z">
-                    </path>
-                </svg>
-                @_buzzdotsui (X)
-            </a>
-            <a href="https://github.com/buzzdotsui" target="_blank" rel="noopener noreferrer"
-                class="text-indigo-600 hover:text-indigo-800 font-medium transition-colors duration-200 flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 24 24" fill="currentColor">
-                    <path fill-rule="evenodd"
-                        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.475.087.687-.206.687-.458 0-.227-.007-.752-.01-1.657-2.775.602-3.366-1.34-3.366-1.34-.454-1.157-1.11-1.465-1.11-1.465-.908-.62.069-.608.069-.608 1.006.07 1.532 1.03 1.532 1.03.89 1.529 2.341 1.089 2.91.833.091-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.966 0-1.096.392-1.988 1.03-2.684-.104-.253-.447-1.27-.098-2.651 0 0 .84-.27 2.75 1.025A9.554 9.554 0 0 1 12 6.68a9.55 9.55 0 0 1 2.522.333c1.909-1.295 2.747-1.025 2.747-1.025.35 1.381.007 2.398-.098 2.651.64.696 1.029 1.588 1.029 2.684 0 3.86-2.339 4.707-4.566 4.956.359.307.678.915.678 1.846 0 1.337-.012 2.418-.012 2.742 0 .254.21.556.691.458C20.137 20.198 23 16.442 23 12.017 23 6.484 18.522 2 13 2h-1z"
-                        clip-rule="evenodd" />
-                </svg>
-                buzzdotsui (GitHub)
-            </a>
-        </div>
-        <p class="text-gray-500">&copy; 2023 buzzdotsui. All rights reserved.</p>
-        <p class="text-xs text-gray-400 mt-1">Made with ❤️ in Nigeria.</p>
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const lessons = [
-                {
-                    title: "1. What is Move?",
-                    description:
-                        '<p class="text-gray-700 text-lg leading-relaxed">' +
-                        '    Move is a programming language designed to write **secure smart contracts** on blockchains like Sui and Aptos. Its main goal is to protect digital assets. Unlike traditional programming, Move treats assets (like tokens or NFTs) as first-class citizens, meaning they can\'t be duplicated or lost accidentally.' +
-                        '</p>' +
-                        '<p class="text-gray-700 text-lg leading-relaxed mt-4">' +
-                        '    The core principle is **"Move resources cannot be copied or discarded."** This simple rule prevents common bugs and exploits seen in other languages, making your digital assets truly unique and safe. 🔐' +
-                        '</p>' +
-                        '<h3 class="text-2xl font-semibold text-indigo-500 mt-6 mb-3">Analogy: Digital Ownership</h3>' +
-                        '<p class="text-gray-600 text-lg leading-relaxed">' +
-                        '    Imagine a physical object like a rare collectible card. You can\'t simply "copy" it to create another identical one. If you want to transfer ownership, you physically "move" the card from your hand to someone else\'s. Move enforces this exact concept for **digital assets**, ensuring that once a token or NFT is created, its unique properties are preserved. This prevents issues like double-spending or accidental deletion, common vulnerabilities in other blockchain environments.' +
-                        '</p>',
-                    image: 'https://cdn.pixabay.com/photo/2021/08/04/13/06/blockchain-6521360_1280.png' // More engaging image
-                },
-                {
-                    title: "2. The `struct` (Data Structures)",
-                    description:
-                        '<p class="text-gray-700 text-lg leading-relaxed">' +
-                        '    A <code>struct</code> is the most basic building block for defining **custom data types** in Move. Think of it as a blueprint or a template that groups related data together. It allows you to create complex data structures from simpler ones.' +
-                        '</p>' +
-                        '<p class="text-gray-700 text-lg leading-relaxed mt-4">' +
-                        '    This example defines a <code>Car</code> struct. It has three fields: `make` (a string for the brand), `model` (a string for the specific model), and `year` (a `u64` for the manufacturing year). These fields describe the **properties** of a car. However, just defining a `struct` isn\'t enough to use it as a resource or store it on-chain; you need to assign "abilities" to it. We\'ll cover that next! 🛠️' +
-                        '</p>',
-                    code:
-                        'public struct Car {\n' +
-                        '    make: String,\n' +
-                        '    model: String,\n' +
-                        '    year: u64,\n' +
-                        '}',
-                    image: 'https://cdn.pixabay.com/photo/2016/11/29/04/54/car-1867169_1280.jpg' // More engaging image
-                },
-                {
-                    title: "3. Abilities (The Rules of a `struct`)",
-                    description:
-                        '<p class="text-gray-700 text-lg leading-relaxed">' +
-                        '    Abilities are special keywords that define what actions can be performed on a <code>struct</code>. They are fundamental to Move\'s type system and are crucial for enforcing **asset safety and resource management** on the blockchain. Without the correct abilities, you cannot interact with a `struct` in certain ways.' +
-                        '</p>' +
-                        '<ul class="list-disc list-inside space-y-2 mt-4 text-gray-700 text-lg leading-relaxed">' +
-                        '    <li><code>has copy</code>: Allows values of this type to be **duplicated**. Useful for immutable data, not for assets.</li>' +
-                        '    <li><code>has drop</code>: Allows values of this type to be **discarded** (destroyed) when they go out of scope. Prevents resource leaks if not explicitly handled.</li>' +
-                        '    <li><code>has store</code>: Allows values of this type to be **stored inside another `struct`** on-chain. Essential for nesting resources.</li>' +
-                        '    <li><code>has key</code>: Designates the `struct` as a **resource that can be stored independently on-chain** with a unique ID. This is what makes it a true "blockchain object."</li>' +
-                        '</ul>' +
-                        '<p class="text-gray-700 text-lg leading-relaxed mt-4">' +
-                        '    In the example of a <code>Coin</code> struct, it `has key` and `has store` abilities. This makes it a **"resource"** – a unique, non-copyable asset on the blockchain. The absence of `has copy` prevents double-spending, and the absence of `has drop` means a `Coin` cannot be accidentally deleted; it must be explicitly moved or consumed. This strict control is a cornerstone of Move\'s security model. 🛡️💰' +
-                        '</p>',
-                    code:
-                        'public struct Coin has key, store {\n' +
-                        '    id: UID,\n' +
-                        '    value: u64,\n' +
-                        '}',
-                    image: 'https://cdn.pixabay.com/photo/2018/01/03/17/02/dollar-3058861_1280.jpg' // More engaging image
-                },
-                {
-                    title: "4. Functions and Mutability",
-                    description:
-                        '<p class="text-gray-700 text-lg leading-relaxed">' +
-                        '    Functions in Move, much like in other languages, are blocks of code that perform specific tasks. They often take arguments, and how those arguments are passed is critical, especially when dealing with resources and objects.' +
-                        '</p>' +
-                        '<p class="text-gray-700 text-lg leading-relaxed mt-4">' +
-                        '    Move uses **references** to control access to data. In the `add_item` function example, the `list` parameter is passed as a **mutable reference**, denoted by `&mut TodoList`. This means the function receives a pointer to the `TodoList` object and is **allowed to modify** its contents (e.g., add an item to its `items` vector). If it were an **immutable reference** (`&TodoList`), the function would only be able to **read** from the list, not alter it. This explicit control over mutability at the function signature level is another powerful safety feature of Move. ✍️' +
-                        '</p>' +
-                        '<h3 class="text-2xl font-semibold text-indigo-500 mt-6 mb-3">Key Reference Types:</h3>' +
-                        '<ul class="list-disc list-inside space-y-2 text-gray-700 text-lg leading-relaxed">' +
-                        '    <li><code>T</code>: Pass by **value** (moves the resource, only if `drop` ability is present and resource is not `key`).</li>' +
-                        '    <li><code>&T</code>: Pass by **immutable reference** (read-only access).</li>' +
-                        '    <li><code>&mut T</code>: Pass by **mutable reference** (read-write access).</li>' +
-                        '</ul>',
-                    code:
-                        'public fun add_item(list: &mut TodoList, item: String) {\n' +
-                        '    list.items.push_back(item);\n' +
-                        '}',
-                    image: 'https://cdn.pixabay.com/photo/2017/08/01/08/32/to-do-list-2562142_1280.jpg' // More engaging image
-                },
-                {
-                    title: "5. Objects on the Blockchain",
-                    description:
-                        '<p class="text-gray-700 text-lg leading-relaxed">' +
-                        '    The true power of Move comes to life when `struct`s with the `has key` ability are deployed as **objects on the blockchain**. Each such object becomes a unique entity, possessing its own unique identifier (`UID`) and having its ownership transparently tracked by the network.' +
-                        '</p>' +
-                        '<p class="text-gray-700 text-lg leading-relaxed mt-4">' +
-                        '    Consider the `TodoList` from our earlier example. If it were defined `public struct TodoList has key, store { id: UID, items: vector<String> }`, calling a `new` function would create an instance of `TodoList` as a **new, distinct object on the Sui blockchain**. This object would have its own unique `id`. Crucially, this object can then be safely passed between functions, transferred between different users (wallet addresses), or even composed into more complex objects, with the blockchain providing an ironclad guarantee of its safety, integrity, and single-ownership. This paradigm of **objects as first-class citizens** is what makes Move exceptionally powerful for building secure and efficient decentralized applications. 🌐✨' +
-                        '</p>' +
-                        '<h3 class="text-2xl font-semibold text-indigo-500 mt-6 mb-3">Why Objects Matter:</h3>' +
-                        '<ul class="list-disc list-inside space-y-2 text-gray-700 text-lg leading-relaxed">' +
-                        '    <li>**Direct Ownership:** Users directly own objects, not just balances in a smart contract.</li>' +
-                        '    <li>**Fine-grained Control:** Each object has its own rules and lifecycle.</li>' +
-                        '    <li>**Composability:** Objects can contain other objects, creating complex relationships securely.</li>' +
-                        '</ul>',
-                    image: 'https://cdn.pixabay.com/photo/2021/08/04/13/06/blockchain-6521360_1280.png' // Reusing a relevant image or finding a new one
-                }
-            ];
+        const appContainer = document.getElementById('app-container');
+        const navHomeBtn = document.getElementById('nav-home');
+        const navLessonsBtn = document.getElementById('nav-lessons');
+        const navSettingsBtn = document.getElementById('nav-settings');
 
-            let currentPage = 0;
-            const app = document.getElementById('app');
-            // const appTitle = app.querySelector('h1'); // Removed as title is static now
+        const lessons = [
+            {
+                title: "1. What is Move?",
+                description: '<p>Move is a programming language designed to write **secure smart contracts** on blockchains like Sui and Aptos. Its main goal is to protect digital assets. Unlike traditional programming, Move treats assets (like tokens or NFTs) as first-class citizens, meaning they can\'t be duplicated or lost accidentally.</p><p class="mt-4">The core principle is **"Move resources cannot be copied or discarded."** This simple rule prevents common bugs and exploits seen in other languages, making your digital assets truly unique and safe. 🔐</p><h3 class="text-xl font-semibold mt-6 mb-2">Analogy: Digital Ownership</h3><p>Imagine a physical object like a rare collectible card. You can\'t simply "copy" it to create another identical one. If you want to transfer ownership, you physically "move" the card from your hand to someone else\'s. Move enforces this exact concept for **digital assets**, ensuring that once a token or NFT is created, its unique properties are preserved. This prevents issues like double-spending or accidental deletion, common vulnerabilities in other blockchain environments.</p>',
+                image: 'https://cdn.pixabay.com/photo/2021/08/04/13/06/blockchain-6521360_1280.png'
+            },
+            {
+                title: "2. The `struct` (Data Structures)",
+                description: '<p>A <code>struct</code> is the most basic building block for defining **custom data types** in Move. Think of it as a blueprint or a template that groups related data together. It allows you to create complex data structures from simpler ones.</p><p class="mt-4">This code defines a <code>Car</code> struct. It has three fields: `make`, `model`, and `year`. These fields describe the **properties** of a car. However, just defining a `struct` isn\'t enough to use it as a resource or store it on-chain; you need to assign "abilities" to it. We\'ll cover that next! 🛠️</p>',
+                code: 'public struct Car {\n    make: String,\n    model: String,\n    year: u64,\n}',
+                image: 'https://cdn.pixabay.com/photo/2016/11/29/04/54/car-1867169_1280.jpg'
+            },
+            {
+                title: "3. Abilities (The Rules of a `struct`)",
+                description: '<p>Abilities are special keywords that define what actions can be performed on a <code>struct</code>. They are fundamental to Move\'s type system and are crucial for enforcing **asset safety and resource management** on the blockchain. Without the correct abilities, you cannot interact with a `struct` in certain ways.</p><ul class="list-disc list-inside space-y-2 mt-4 text-gray-700 leading-relaxed"><li><code>has copy</code>: Allows values of this type to be **duplicated**. Useful for immutable data, not for assets.</li><li><code>has drop</code>: Allows values of this type to be **discarded** (destroyed) when they go out of scope. Prevents resource leaks if not explicitly handled.</li><li><code>has store</code>: Allows values of this type to be **stored inside another `struct`** on-chain. Essential for nesting resources.</li><li><code>has key</code>: Designates the `struct` as a **resource that can be stored independently on-chain** with a unique ID. This is what makes it a true "blockchain object."</li></ul><p class="mt-4">In the example of a <code>Coin</code> struct, it `has key` and `has store` abilities. This makes it a **"resource"** – a unique, non-copyable asset on the blockchain. The absence of `has copy` prevents double-spending, and the absence of `has drop` means a `Coin` cannot be accidentally deleted; it must be explicitly moved or consumed. This strict control is a cornerstone of Move\'s security model. 🛡️💰</p>',
+                code: 'public struct Coin has key, store {\n    id: UID,\n    value: u64,\n}',
+                image: 'https://cdn.pixabay.com/photo/2018/01/03/17/02/dollar-3058861_1280.jpg'
+            },
+            {
+                title: "4. Functions and Mutability",
+                description: '<p>Functions in Move, much like in other languages, are blocks of code that perform specific tasks. They often take arguments, and how those arguments are passed is critical, especially when dealing with resources and objects.</p><p class="mt-4">Move uses **references** to control access to data. In the `add_item` function example, the `list` parameter is passed as a **mutable reference**, denoted by `&mut TodoList`. This means the function receives a pointer to the `TodoList` object and is **allowed to modify** its contents (e.g., add an item to its `items` vector). If it were an **immutable reference** (`&TodoList`), the function would only be able to **read** from the list, not alter it. This explicit control over mutability at the function signature level is another powerful safety feature of Move. ✍️</p><h3 class="text-xl font-semibold mt-6 mb-2">Key Reference Types:</h3><ul class="list-disc list-inside space-y-2"><li><code>T</code>: Pass by **value** (moves the resource, only if `drop` ability is present and resource is not `key`).</li><li><code>&T</code>: Pass by **immutable reference** (read-only access).</li><li><code>&mut T</code>: Pass by **mutable reference** (read-write access).</li></ul>',
+                code: 'public fun add_item(list: &mut TodoList, item: String) {\n    list.items.push_back(item);\n}',
+                image: 'https://cdn.pixabay.com/photo/2017/08/01/08/32/to-do-list-2562142_1280.jpg'
+            },
+            {
+                title: "5. Objects on the Blockchain",
+                description: '<p>The true power of Move comes to life when `struct`s with the `has key` ability are deployed as **objects on the blockchain**. Each such object becomes a unique entity, possessing its own unique identifier (`UID`) and having its ownership transparently tracked by the network.</p><p class="mt-4">Consider the `TodoList` from our earlier example. If it were defined `public struct TodoList has key, store { id: UID, items: vector<String> }`, calling a `new` function would create an instance of `TodoList` as a **new, distinct object on the Sui blockchain**. This object would have its own unique `id`. Crucially, this object can then be safely passed between functions, transferred between different users (wallet addresses), or even composed into more complex objects, with the blockchain providing an ironclad guarantee of its safety, integrity, and single-ownership. This paradigm of **objects as first-class citizens** is what makes Move exceptionally powerful for building secure and efficient decentralized applications. 🌐✨</p><h3 class="text-xl font-semibold mt-6 mb-2">Why Objects Matter:</h3><ul class="list-disc list-inside space-y-2"><li>**Direct Ownership:** Users directly own objects, not just balances in a smart contract.</li><li>**Fine-grained Control:** Each object has its own rules and lifecycle.</li><li>**Composability:** Objects can contain other objects, creating complex relationships securely.</li></ul>',
+                image: 'https://cdn.pixabay.com/photo/2021/08/04/13/06/blockchain-6521360_1280.png'
+            }
+        ];
+
+        const themes = {
+            'light': {
+                '--primary-color': '#4f46e5',
+                '--secondary-color': '#6366f1',
+                '--text-color-dark': '#1f2937',
+                '--text-color-light': '#374151',
+                '--bg-page': '#f9fafb',
+                '--bg-card': '#ffffff',
+                '--bg-code': '#f3f4f6',
+                '--border-color': '#e5e7eb',
+                '--shadow-color': 'rgba(0, 0, 0, 0.1)',
+                '--shadow-light': 'rgba(0, 0, 0, 0.05)'
+            },
+            'dark': {
+                '--primary-color': '#818cf8',
+                '--secondary-color': '#93c5fd',
+                '--text-color-dark': '#f3f4f6',
+                '--text-color-light': '#d1d5db',
+                '--bg-page': '#111827',
+                '--bg-card': '#1f2937',
+                '--bg-code': '#374151',
+                '--border-color': '#4b5563',
+                '--shadow-color': 'rgba(255, 255, 255, 0.08)',
+                '--shadow-light': 'rgba(255, 255, 255, 0.04)'
+            },
+            'sepia': {
+                '--primary-color': '#78350f',
+                '--secondary-color': '#b45309',
+                '--text-color-dark': '#3e2723',
+                '--text-color-light': '#5d4037',
+                '--bg-page': '#f5f5dc',
+                '--bg-card': '#fdf6e3',
+                '--bg-code': '#e0d8c0',
+                '--border-color': '#d2b48c',
+                '--shadow-color': 'rgba(0, 0, 0, 0.1)',
+                '--shadow-light': 'rgba(0, 0, 0, 0.05)'
+            }
+        };
+
+        let currentPage = 0;
+
+        const renderHomePage = () => {
+            appContainer.innerHTML = `
+                <div id="home-page" class="card p-12 text-center content-section">
+                    <h1 class="text-5xl md:text-6xl font-extrabold mb-4">Welcome to BUZZ</h1>
+                    <p class="text-xl md:text-2xl font-light text-gray-600 mb-8">Your interactive guide to the Move programming language.</p>
+                    <div class="space-y-4 md:space-y-0 md:space-x-8 text-left max-w-2xl mx-auto mb-10">
+                        <div class="p-6 card bg-indigo-50 border-l-4 border-indigo-600">
+                            <h3 class="text-xl font-bold mb-2 text-indigo-800">Learn Securely</h3>
+                            <p class="text-gray-700">Explore core concepts like resources and ownership, crucial for building safe smart contracts.</p>
+                        </div>
+                        <div class="p-6 card bg-indigo-50 border-l-4 border-indigo-600">
+                            <h3 class="text-xl font-bold mb-2 text-indigo-800">Dynamic & Interactive</h3>
+                            <p class="text-gray-700">Navigate through lessons with clear explanations, code examples, and engaging visuals.</p>
+                        </div>
+                        <div class="p-6 card bg-indigo-50 border-l-4 border-indigo-600">
+                            <h3 class="text-xl font-bold mb-2 text-indigo-800">Personalize Your Experience</h3>
+                            <p class="text-gray-700">Choose from a variety of themes to find the perfect look for your learning journey.</p>
+                        </div>
+                    </div>
+                    <button id="start-learning-btn" class="nav-btn bg-indigo-600 text-white hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/50">Start Learning</button>
+                </div>
+            `;
+            document.getElementById('start-learning-btn').addEventListener('click', () => {
+                renderLessonsPage();
+            });
+        };
+
+        const renderLessonsPage = () => {
+            appContainer.innerHTML = `
+                <div id="lessons-page" class="card p-8 md:p-12 w-full content-section">
+                    <h1 id="lesson-title" class="text-3xl font-extrabold text-center mb-6"></h1>
+                    <div class="flex justify-center mb-6">
+                        <img id="topic-image" src="" alt="Move Language Concept" class="rounded-xl shadow-md max-h-72 w-full object-cover border-2 border-border-color transition-colors duration-500">
+                    </div>
+                    <div id="content" class="space-y-6 text-gray-700 leading-loose"></div>
+                    <div class="mt-8 flex justify-between items-center">
+                        <button id="prev-btn" class="nav-btn bg-gray-200 text-gray-700">&lt; Previous</button>
+                        <span id="page-indicator" class="text-primary-color font-bold text-lg"></span>
+                        <button id="next-btn" class="nav-btn bg-indigo-600 text-white">Next &gt;</button>
+                    </div>
+                </div>
+            `;
+            renderLessonContent(currentPage);
+        };
+
+        const renderLessonContent = (pageIndex) => {
+            const lesson = lessons[pageIndex];
+            document.getElementById('lesson-title').textContent = lesson.title;
             const contentDiv = document.getElementById('content');
-            const topicImage = document.getElementById('topic-image');
-            const pageIndicator = document.getElementById('page-indicator');
+            contentDiv.innerHTML = lesson.description;
+
+            if (lesson.code) {
+                const pre = document.createElement('pre');
+                const code = document.createElement('code');
+                code.textContent = lesson.code.trim();
+                pre.appendChild(code);
+                contentDiv.appendChild(pre);
+            }
+
+            document.getElementById('topic-image').src = lesson.image;
+            document.getElementById('page-indicator').textContent = `${pageIndex + 1} / ${lessons.length}`;
+
             const prevBtn = document.getElementById('prev-btn');
             const nextBtn = document.getElementById('next-btn');
 
-            function renderPage(pageIndex) {
-                const lesson = lessons[pageIndex];
+            prevBtn.disabled = pageIndex === 0;
+            prevBtn.style.opacity = prevBtn.disabled ? 0.5 : 1;
+            nextBtn.disabled = pageIndex === lessons.length - 1;
+            nextBtn.style.opacity = nextBtn.disabled ? 0.5 : 1;
 
-                // Update header - keeping main title static, but lessons will have H1 in description
-                // For simplicity, the main H1 "Learn Move Language Basics" is now static
-                // and the lesson title is rendered as an H2 or H3 within the description
-                // For this version, let's keep the main H1 static and the lesson title as a dynamic H2 in description
-
-                // Clear existing content
-                contentDiv.innerHTML = '';
-
-                // Render lesson title and description
-                contentDiv.innerHTML = `<h2 class="text-3xl font-bold text-indigo-600 mb-4">${lesson.title}</h2>` + lesson.description;
-
-
-                // Render code block if it exists
-                if (lesson.code) {
-                    const pre = document.createElement('pre');
-                    pre.className = 'bg-gray-100 p-4 rounded-lg text-sm text-gray-800 overflow-x-auto mt-4';
-                    const code = document.createElement('code');
-                    code.className = 'language-move';
-                    code.textContent = lesson.code.trim(); // Use textContent to prevent parsing issues
-                    pre.appendChild(code);
-                    contentDiv.appendChild(pre);
-                }
-
-                // Update image
-                topicImage.src = lesson.image;
-
-                // Update page indicator
-                pageIndicator.textContent = `${pageIndex + 1} / ${lessons.length}`;
-
-                // Update button states
-                prevBtn.disabled = pageIndex === 0;
-                prevBtn.classList.toggle('opacity-50', prevBtn.disabled);
-                prevBtn.classList.toggle('cursor-not-allowed', prevBtn.disabled);
-
-                nextBtn.disabled = pageIndex === lessons.length - 1;
-                nextBtn.classList.toggle('opacity-50', nextBtn.disabled);
-                nextBtn.classList.toggle('cursor-not-allowed', nextBtn.disabled);
-            }
-
-            prevBtn.addEventListener('click', () => {
+            prevBtn.onclick = () => {
                 if (currentPage > 0) {
                     currentPage--;
-                    renderPage(currentPage);
+                    renderLessonContent(currentPage);
                 }
-            });
-
-            nextBtn.addEventListener('click', () => {
+            };
+            nextBtn.onclick = () => {
                 if (currentPage < lessons.length - 1) {
                     currentPage++;
-                    renderPage(currentPage);
+                    renderLessonContent(currentPage);
                 }
-            });
+            };
+        };
 
-            // Initial render
-            renderPage(currentPage);
-        });
+        const renderSettingsPage = () => {
+            appContainer.innerHTML = `
+                <div id="settings-page" class="card p-12 w-full max-w-2xl content-section">
+                    <h1 class="text-4xl font-extrabold text-center mb-6">Settings</h1>
+                    <p class="text-gray-600 text-center mb-8">Personalize your learning experience by choosing a theme.</p>
+                    <div id="theme-buttons" class="flex flex-wrap justify-center gap-6">
+                        <button data-theme="light" class="theme-btn w-32 h-20 rounded-lg shadow-md border-4 border-transparent hover:border-indigo-500 transition-all duration-300 transform hover:scale-105" style="background-color: #f9fafb;">
+                            <span class="block text-xs font-bold mt-2 text-gray-800">Light</span>
+                        </button>
+                        <button data-theme="dark" class="theme-btn w-32 h-20 rounded-lg shadow-md border-4 border-transparent hover:border-indigo-500 transition-all duration-300 transform hover:scale-105" style="background-color: #111827;">
+                            <span class="block text-xs font-bold mt-2 text-gray-200">Dark</span>
+                        </button>
+                        <button data-theme="sepia" class="theme-btn w-32 h-20 rounded-lg shadow-md border-4 border-transparent hover:border-indigo-500 transition-all duration-300 transform hover:scale-105" style="background-color: #f5f5dc;">
+                            <span class="block text-xs font-bold mt-2 text-gray-800">Sepia</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.querySelectorAll('.theme-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const themeName = button.getAttribute('data-theme');
+                    applyTheme(themeName);
+                });
+            });
+        };
+
+        const applyTheme = (themeName) => {
+            document.body.className = `theme-${themeName}`;
+        };
+
+        navHomeBtn.addEventListener('click', renderHomePage);
+        navLessonsBtn.addEventListener('click', renderLessonsPage);
+        navSettingsBtn.addEventListener('click', renderSettingsPage);
+
+        // Initial render on page load
+        renderHomePage();
+        applyTheme('light'); // Set default theme
     </script>
 </body>
 
